@@ -71,7 +71,7 @@ class Testimonial extends AbstractPostType {
 	 */
 	public function get_supported_taxonomies() {
 		return [
-			'avantis-testimonial-category',
+			'category',
 		];
 	}
 

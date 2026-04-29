@@ -23,6 +23,7 @@ class ThemeCore {
 	 */
 	public function setup() {
 		add_action( 'init', [ $this, 'init' ], apply_filters( 'avantis_theme_init_priority', 8 ) );
+		add_action( 'init', [ $this, 'register_block_pattern_categories' ] );
 		add_action( 'after_setup_theme', [ $this, 'i18n' ] );
 		add_action( 'after_setup_theme', [ $this, 'theme_setup' ] );
 
@@ -84,6 +85,24 @@ class ThemeCore {
 
 		ModuleInitialization::instance()->init_classes( AVANTIS_THEME_INC );
 		do_action( 'avantis_theme_init' );
+	}
+
+	/**
+	 * Registers custom block pattern categories.
+	 *
+	 * @return void
+	 */
+	public function register_block_pattern_categories() {
+		if ( ! function_exists( 'register_block_pattern_category' ) ) {
+			return;
+		}
+
+		register_block_pattern_category(
+			'landing-page',
+			[
+				'label' => __( 'Landing Page', 'avantis-theme' ),
+			]
+		);
 	}
 
 	/**

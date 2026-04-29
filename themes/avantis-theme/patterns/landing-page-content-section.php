@@ -19,5 +19,5 @@
 
 <!-- wp:paragraph -->
 <p>Vivamus a magna viverra, lacinia erat eu, ullamcorper elit. Maecenas dictum lorem in nulla convallis, sed pretium nunc hendrerit. Interdum et malesuada fames ac ante ipsum primis in faucibus. Etiam eleifend quis quam tincidunt porttitor.</p>
-<!-- /wp:paragraph --></div><figure class="wp-block-media-text__media"><img src="http://avantis.test/wp-content/uploads/2026/04/hero-background-example-1024x768.jpg" alt="" class="wp-image-11 size-full"/></figure></div>
+<!-- /wp:paragraph --></div><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/hero-background-example-1024x768.jpg" alt="" class="wp-image-11 size-full"/></figure></div>
 <!-- /wp:media-text -->

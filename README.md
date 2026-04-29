@@ -1,6 +1,8 @@
-# Build Instructions
+# Setup and Build Instructions
 
-Run these commands from `wp-content`:
+1. Clone or download this repo into your wp-content directory.
+
+2. Run these commands from `wp-content`:
 
 ```bash
 composer install

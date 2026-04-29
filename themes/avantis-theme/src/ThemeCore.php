@@ -24,6 +24,7 @@ class ThemeCore {
 	public function setup() {
 		add_action( 'init', [ $this, 'init' ], apply_filters( 'avantis_theme_init_priority', 8 ) );
 		add_action( 'init', [ $this, 'register_block_pattern_categories' ] );
+		add_action( 'init', [ $this, 'register_theme_patterns' ], 11 );
 		add_action( 'after_setup_theme', [ $this, 'i18n' ] );
 		add_action( 'after_setup_theme', [ $this, 'theme_setup' ] );
 
@@ -103,6 +104,65 @@ class ThemeCore {
 				'label' => __( 'Landing Page', 'avantis-theme' ),
 			]
 		);
+	}
+
+	/**
+	 * Registers all theme patterns found in the patterns directory.
+	 *
+	 * @return void
+	 */
+	public function register_theme_patterns() {
+		if ( ! function_exists( 'register_block_pattern' ) ) {
+			return;
+		}
+
+		$registry      = \WP_Block_Patterns_Registry::get_instance();
+		$pattern_files = glob( AVANTIS_THEME_PATH . 'patterns/*.php' );
+
+		if ( empty( $pattern_files ) ) {
+			return;
+		}
+
+		foreach ( $pattern_files as $file ) {
+			$pattern_data = get_file_data(
+				$file,
+				[
+					'title'      => 'Title',
+					'slug'       => 'Slug',
+					'categories' => 'Categories',
+				]
+			);
+			$slug         = ! empty( $pattern_data['slug'] )
+				? $pattern_data['slug']
+				: 'avantis-theme/' . sanitize_title( wp_basename( $file, '.php' ) );
+			$title        = ! empty( $pattern_data['title'] )
+				? $pattern_data['title']
+				: ucwords( str_replace( '-', ' ', wp_basename( $file, '.php' ) ) );
+			$categories   = ! empty( $pattern_data['categories'] )
+				? array_filter( array_map( 'trim', explode( ',', $pattern_data['categories'] ) ) )
+				: [ 'landing-page' ];
+
+			if ( $registry->is_registered( $slug ) ) {
+				continue;
+			}
+
+			ob_start();
+			include $file;
+			$content = trim( ob_get_clean() );
+
+			if ( empty( $content ) ) {
+				continue;
+			}
+
+			register_block_pattern(
+				$slug,
+				[
+					'title'      => $title,
+					'categories' => $categories,
+					'content'    => $content,
+				]
+			);
+		}
 	}
 
 	/**

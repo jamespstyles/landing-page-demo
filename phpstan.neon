@@ -1,0 +1,8 @@
+includes:
+	- phpstan/default.neon
+
+parameters:
+	paths:
+		- themes/avantis-theme
+		- mu-plugins/avantis-plugin
+		- mu-plugins/avantis-plugin-loader.php

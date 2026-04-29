@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "avantis-theme/testimonial-role",
+	"title": "Testimonial Role",
+	"category": "theme",
+	"description": "Displays the role of the testimonial author.",
+	"attributes": {},
+	"usesContext": [
+		"postId",
+		"postType",
+		"queryId"
+	],
+	"supports": {
+		"html": false,
+		"align": true,
+		"spacing": {
+			"padding": true,
+			"margin": true,
+			"blockGap": false
+		},
+		"color": {
+			"background": false,
+			"text": true,
+			"border": false
+		},
+		"inserter": true
+	},
+	"textdomain": "avantis-theme",
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

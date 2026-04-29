@@ -5,10 +5,13 @@
 2. Run these commands from `wp-content`:
 
 ```bash
-composer install
+composer setup:local
 npm install
 npm run build
 ```
+
+3. Ensure the Avantis Theme is enabled.
+
 
 For local development (watch mode), run:
 
